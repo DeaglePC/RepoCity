@@ -1,0 +1,874 @@
+{
+  "catalogSize": 62,
+  "records": [
+    {
+      "id": "eiffel",
+      "path": "README",
+      "pick": true,
+      "triangles": 11168,
+      "bytes": 659029,
+      "bounds": [
+        -0.21,
+        0.193,
+        -0.741,
+        0.689
+      ],
+      "maxNdc": 0.74108305763698
+    },
+    {
+      "id": "petronas",
+      "path": "README",
+      "pick": true,
+      "triangles": 15416,
+      "bytes": 674763,
+      "bounds": [
+        -0.204,
+        0.188,
+        -0.736,
+        0.69
+      ],
+      "maxNdc": 0.7363312422288582
+    },
+    {
+      "id": "pearl",
+      "path": "README",
+      "pick": true,
+      "triangles": 11928,
+      "bytes": 615275,
+      "bounds": [
+        -0.133,
+        0.126,
+        -0.684,
+        0.689
+      ],
+      "maxNdc": 0.6885130768269786
+    },
+    {
+      "id": "clock",
+      "path": "README",
+      "pick": true,
+      "triangles": 4064,
+      "bytes": 607330,
+      "bounds": [
+        -0.132,
+        0.125,
+        -0.684,
+        0.691
+      ],
+      "maxNdc": 0.6906451338541651
+    },
+    {
+      "id": "taipei",
+      "path": "README",
+      "pick": true,
+      "triangles": 2268,
+      "bytes": 639821,
+      "bounds": [
+        -0.107,
+        0.103,
+        -0.666,
+        0.686
+      ],
+      "maxNdc": 0.6858606593994189
+    },
+    {
+      "id": "needle",
+      "path": "README",
+      "pick": true,
+      "triangles": 2152,
+      "bytes": 621194,
+      "bounds": [
+        -0.145,
+        0.137,
+        -0.693,
+        0.688
+      ],
+      "maxNdc": 0.6932599046843383
+    },
+    {
+      "id": "khalifa",
+      "path": "README",
+      "pick": true,
+      "triangles": 4448,
+      "bytes": 609486,
+      "bounds": [
+        -0.104,
+        0.1,
+        -0.664,
+        0.689
+      ],
+      "maxNdc": 0.6894676806962788
+    },
+    {
+      "id": "empire",
+      "path": "README",
+      "pick": true,
+      "triangles": 2120,
+      "bytes": 624286,
+      "bounds": [
+        -0.147,
+        0.138,
+        -0.694,
+        0.69
+      ],
+      "maxNdc": 0.6943999748316672
+    },
+    {
+      "id": "pisa",
+      "path": "README",
+      "pick": true,
+      "triangles": 7280,
+      "bytes": 631910,
+      "bounds": [
+        -0.213,
+        0.195,
+        -0.743,
+        0.671
+      ],
+      "maxNdc": 0.7429470618731779
+    },
+    {
+      "id": "opera",
+      "path": "README",
+      "pick": true,
+      "triangles": 10824,
+      "bytes": 678031,
+      "bounds": [
+        -0.528,
+        0.415,
+        -0.613,
+        0.491
+      ],
+      "maxNdc": 0.6129414925025507
+    },
+    {
+      "id": "taj",
+      "path": "README",
+      "pick": true,
+      "triangles": 15300,
+      "bytes": 561290,
+      "bounds": [
+        -0.443,
+        0.443,
+        -0.733,
+        0.755
+      ],
+      "maxNdc": 0.7545181563228593
+    },
+    {
+      "id": "giza",
+      "path": "README",
+      "pick": true,
+      "triangles": 548,
+      "bytes": 647877,
+      "bounds": [
+        -0.541,
+        0.504,
+        -0.743,
+        0.529
+      ],
+      "maxNdc": 0.7426375242109635
+    },
+    {
+      "id": "shanghai",
+      "path": "README",
+      "pick": true,
+      "triangles": 16120,
+      "bytes": 660354,
+      "bounds": [
+        -0.16,
+        0.161,
+        -0.707,
+        0.688
+      ],
+      "maxNdc": 0.7073207271122663
+    },
+    {
+      "id": "canton",
+      "path": "README",
+      "pick": true,
+      "triangles": 17952,
+      "bytes": 697438,
+      "bounds": [
+        -0.135,
+        0.131,
+        -0.691,
+        0.688
+      ],
+      "maxNdc": 0.6912368689227791
+    },
+    {
+      "id": "boc",
+      "path": "README",
+      "pick": true,
+      "triangles": 1644,
+      "bytes": 692853,
+      "bounds": [
+        -0.193,
+        0.199,
+        -0.737,
+        0.687
+      ],
+      "maxNdc": 0.7365276973581942
+    },
+    {
+      "id": "skytree",
+      "path": "README",
+      "pick": true,
+      "triangles": 17112,
+      "bytes": 650121,
+      "bounds": [
+        -0.114,
+        0.107,
+        -0.676,
+        0.688
+      ],
+      "maxNdc": 0.6875128478426611
+    },
+    {
+      "id": "lotte",
+      "path": "README",
+      "pick": true,
+      "triangles": 15908,
+      "bytes": 698882,
+      "bounds": [
+        -0.141,
+        0.137,
+        -0.696,
+        0.689
+      ],
+      "maxNdc": 0.6960780594527917
+    },
+    {
+      "id": "sail",
+      "path": "README",
+      "pick": true,
+      "triangles": 5460,
+      "bytes": 711922,
+      "bounds": [
+        -0.325,
+        0.282,
+        -0.753,
+        0.757
+      ],
+      "maxNdc": 0.7567175044968418
+    },
+    {
+      "id": "chrysler",
+      "path": "README",
+      "pick": true,
+      "triangles": 11560,
+      "bytes": 665888,
+      "bounds": [
+        -0.157,
+        0.154,
+        -0.705,
+        0.687
+      ],
+      "maxNdc": 0.7047303835518396
+    },
+    {
+      "id": "cn",
+      "path": "README",
+      "pick": true,
+      "triangles": 3400,
+      "bytes": 606886,
+      "bounds": [
+        -0.106,
+        0.1,
+        -0.67,
+        0.688
+      ],
+      "maxNdc": 0.6881519518889366
+    },
+    {
+      "id": "torso",
+      "path": "README",
+      "pick": true,
+      "triangles": 6064,
+      "bytes": 662963,
+      "bounds": [
+        -0.155,
+        0.165,
+        -0.709,
+        0.683
+      ],
+      "maxNdc": 0.7091786191802723
+    },
+    {
+      "id": "gherkin",
+      "path": "README",
+      "pick": true,
+      "triangles": 30232,
+      "bytes": 671034,
+      "bounds": [
+        -0.23,
+        0.21,
+        -0.756,
+        0.684
+      ],
+      "maxNdc": 0.7559340463336115
+    },
+    {
+      "id": "heaven",
+      "path": "README",
+      "pick": true,
+      "triangles": 26264,
+      "bytes": 712041,
+      "bounds": [
+        -0.541,
+        0.445,
+        -0.725,
+        0.647
+      ],
+      "maxNdc": 0.7249438417863612
+    },
+    {
+      "id": "wall",
+      "path": "README",
+      "pick": true,
+      "triangles": 20616,
+      "bytes": 604545,
+      "bounds": [
+        -0.404,
+        0.513,
+        -0.678,
+        0.443
+      ],
+      "maxNdc": 0.6779117926219764
+    },
+    {
+      "id": "potala",
+      "path": "README",
+      "pick": true,
+      "triangles": 11976,
+      "bytes": 627116,
+      "bounds": [
+        -0.531,
+        0.407,
+        -0.605,
+        0.583
+      ],
+      "maxNdc": 0.6053711270910337
+    },
+    {
+      "id": "himeji",
+      "path": "README",
+      "pick": true,
+      "triangles": 23100,
+      "bytes": 670502,
+      "bounds": [
+        -0.496,
+        0.439,
+        -0.837,
+        0.776
+      ],
+      "maxNdc": 0.8366023910535323
+    },
+    {
+      "id": "marina",
+      "path": "README",
+      "pick": true,
+      "triangles": 7360,
+      "bytes": 708627,
+      "bounds": [
+        -0.534,
+        0.44,
+        -0.761,
+        0.613
+      ],
+      "maxNdc": 0.7607831205782912
+    },
+    {
+      "id": "angkor",
+      "path": "README",
+      "pick": true,
+      "triangles": 14744,
+      "bytes": 682832,
+      "bounds": [
+        -0.542,
+        0.471,
+        -0.783,
+        0.65
+      ],
+      "maxNdc": 0.7834904384715106
+    },
+    {
+      "id": "borobudur",
+      "path": "README",
+      "pick": true,
+      "triangles": 16616,
+      "bytes": 700131,
+      "bounds": [
+        -0.533,
+        0.465,
+        -0.782,
+        0.429
+      ],
+      "maxNdc": 0.7821292577215251
+    },
+    {
+      "id": "lotus",
+      "path": "README",
+      "pick": true,
+      "triangles": 34284,
+      "bytes": 701846,
+      "bounds": [
+        -0.55,
+        0.486,
+        -0.668,
+        0.521
+      ],
+      "maxNdc": 0.6682064443079161
+    },
+    {
+      "id": "shwedagon",
+      "path": "README",
+      "pick": true,
+      "triangles": 12640,
+      "bytes": 640732,
+      "bounds": [
+        -0.403,
+        0.348,
+        -0.823,
+        0.79
+      ],
+      "maxNdc": 0.8230155771453652
+    },
+    {
+      "id": "petra",
+      "path": "README",
+      "pick": true,
+      "triangles": 4272,
+      "bytes": 607736,
+      "bounds": [
+        -0.521,
+        0.393,
+        -0.752,
+        0.783
+      ],
+      "maxNdc": 0.7828286341151628
+    },
+    {
+      "id": "colosseum",
+      "path": "README",
+      "pick": true,
+      "triangles": 19352,
+      "bytes": 636416,
+      "bounds": [
+        -0.533,
+        0.515,
+        -0.785,
+        0.592
+      ],
+      "maxNdc": 0.7854290652838356
+    },
+    {
+      "id": "arc",
+      "path": "README",
+      "pick": true,
+      "triangles": 6572,
+      "bytes": 611514,
+      "bounds": [
+        -0.542,
+        0.479,
+        -0.842,
+        0.766
+      ],
+      "maxNdc": 0.8418755071347724
+    },
+    {
+      "id": "bridge",
+      "path": "README",
+      "pick": true,
+      "triangles": 6500,
+      "bytes": 705963,
+      "bounds": [
+        -0.544,
+        0.45,
+        -0.653,
+        0.545
+      ],
+      "maxNdc": 0.6525964838317996
+    },
+    {
+      "id": "sagrada",
+      "path": "README",
+      "pick": true,
+      "triangles": 42264,
+      "bytes": 659770,
+      "bounds": [
+        -0.387,
+        0.344,
+        -0.813,
+        0.781
+      ],
+      "maxNdc": 0.8131442919284235
+    },
+    {
+      "id": "neuschwanstein",
+      "path": "README",
+      "pick": true,
+      "triangles": 6674,
+      "bytes": 624724,
+      "bounds": [
+        -0.429,
+        0.387,
+        -0.841,
+        0.793
+      ],
+      "maxNdc": 0.8406427869743137
+    },
+    {
+      "id": "basil",
+      "path": "README",
+      "pick": true,
+      "triangles": 15376,
+      "bytes": 674851,
+      "bounds": [
+        -0.502,
+        0.479,
+        -0.842,
+        0.773
+      ],
+      "maxNdc": 0.8419591435753977
+    },
+    {
+      "id": "parthenon",
+      "path": "README",
+      "pick": true,
+      "triangles": 9052,
+      "bytes": 680837,
+      "bounds": [
+        -0.541,
+        0.527,
+        -0.629,
+        0.498
+      ],
+      "maxNdc": 0.6285366036208888
+    },
+    {
+      "id": "atomium",
+      "path": "README",
+      "pick": true,
+      "triangles": 14136,
+      "bytes": 657936,
+      "bounds": [
+        -0.361,
+        0.299,
+        -0.762,
+        0.787
+      ],
+      "maxNdc": 0.7871283449995817
+    },
+    {
+      "id": "hagia",
+      "path": "README",
+      "pick": true,
+      "triangles": 29820,
+      "bytes": 645614,
+      "bounds": [
+        -0.535,
+        0.443,
+        -0.766,
+        0.718
+      ],
+      "maxNdc": 0.766213835140246
+    },
+    {
+      "id": "hallgrim",
+      "path": "README",
+      "pick": true,
+      "triangles": 3994,
+      "bytes": 594736,
+      "bounds": [
+        -0.327,
+        0.273,
+        -0.754,
+        0.76
+      ],
+      "maxNdc": 0.7604443978716181
+    },
+    {
+      "id": "sphinx",
+      "path": "README",
+      "pick": true,
+      "triangles": 5188,
+      "bytes": 670789,
+      "bounds": [
+        -0.523,
+        0.537,
+        -0.705,
+        0.519
+      ],
+      "maxNdc": 0.7054537768100743
+    },
+    {
+      "id": "hassan",
+      "path": "README",
+      "pick": true,
+      "triangles": 12960,
+      "bytes": 608343,
+      "bounds": [
+        -0.38,
+        0.331,
+        -0.809,
+        0.744
+      ],
+      "maxNdc": 0.8093568397301638
+    },
+    {
+      "id": "djenne",
+      "path": "README",
+      "pick": true,
+      "triangles": 9096,
+      "bytes": 646531,
+      "bounds": [
+        -0.534,
+        0.417,
+        -0.629,
+        0.518
+      ],
+      "maxNdc": 0.629051876289416
+    },
+    {
+      "id": "lalibela",
+      "path": "README",
+      "pick": true,
+      "triangles": 5256,
+      "bytes": 621987,
+      "bounds": [
+        -0.534,
+        0.465,
+        -0.802,
+        0.54
+      ],
+      "maxNdc": 0.8017622772065015
+    },
+    {
+      "id": "simbel",
+      "path": "README",
+      "pick": true,
+      "triangles": 9064,
+      "bytes": 663371,
+      "bounds": [
+        -0.541,
+        0.426,
+        -0.634,
+        0.625
+      ],
+      "maxNdc": 0.6336867459892217
+    },
+    {
+      "id": "alexandria",
+      "path": "README",
+      "pick": true,
+      "triangles": 12700,
+      "bytes": 649107,
+      "bounds": [
+        -0.481,
+        0.544,
+        -0.713,
+        0.533
+      ],
+      "maxNdc": 0.7126232578856967
+    },
+    {
+      "id": "harbour",
+      "path": "README",
+      "pick": true,
+      "triangles": 6696,
+      "bytes": 781986,
+      "bounds": [
+        -0.547,
+        0.447,
+        -0.564,
+        0.437
+      ],
+      "maxNdc": 0.5640886358601991
+    },
+    {
+      "id": "beehive",
+      "path": "README",
+      "pick": true,
+      "triangles": 12200,
+      "bytes": 692924,
+      "bounds": [
+        -0.514,
+        0.428,
+        -0.842,
+        0.749
+      ],
+      "maxNdc": 0.84179808160265
+    },
+    {
+      "id": "flinders",
+      "path": "README",
+      "pick": true,
+      "triangles": 10816,
+      "bytes": 639139,
+      "bounds": [
+        -0.451,
+        0.542,
+        -0.725,
+        0.621
+      ],
+      "maxNdc": 0.7247331645804372
+    },
+    {
+      "id": "canberra",
+      "path": "README",
+      "pick": true,
+      "triangles": 2284,
+      "bytes": 613712,
+      "bounds": [
+        -0.533,
+        0.451,
+        -0.741,
+        0.467
+      ],
+      "maxNdc": 0.741172950047635
+    },
+    {
+      "id": "liberty",
+      "path": "README",
+      "pick": true,
+      "triangles": 7160,
+      "bytes": 674415,
+      "bounds": [
+        -0.208,
+        0.231,
+        -0.753,
+        0.691
+      ],
+      "maxNdc": 0.7525628895797796
+    },
+    {
+      "id": "golden",
+      "path": "README",
+      "pick": true,
+      "triangles": 6984,
+      "bytes": 771493,
+      "bounds": [
+        -0.555,
+        0.48,
+        -0.57,
+        0.455
+      ],
+      "maxNdc": 0.5703041488794969
+    },
+    {
+      "id": "capitol",
+      "path": "README",
+      "pick": true,
+      "triangles": 11104,
+      "bytes": 631329,
+      "bounds": [
+        -0.536,
+        0.443,
+        -0.755,
+        0.627
+      ],
+      "maxNdc": 0.755437753535793
+    },
+    {
+      "id": "guggenheim",
+      "path": "README",
+      "pick": true,
+      "triangles": 14632,
+      "bytes": 630286,
+      "bounds": [
+        -0.536,
+        0.443,
+        -0.75,
+        0.664
+      ],
+      "maxNdc": 0.7500662634086489
+    },
+    {
+      "id": "castillo",
+      "path": "README",
+      "pick": true,
+      "triangles": 7472,
+      "bytes": 680172,
+      "bounds": [
+        -0.547,
+        0.494,
+        -0.706,
+        0.555
+      ],
+      "maxNdc": 0.7055280007849807
+    },
+    {
+      "id": "fallingwater",
+      "path": "README",
+      "pick": true,
+      "triangles": 12906,
+      "bytes": 671035,
+      "bounds": [
+        -0.55,
+        0.481,
+        -0.67,
+        0.569
+      ],
+      "maxNdc": 0.6702957642260639
+    },
+    {
+      "id": "redeemer",
+      "path": "README",
+      "pick": true,
+      "triangles": 10122,
+      "bytes": 669554,
+      "bounds": [
+        -0.407,
+        0.325,
+        -0.751,
+        0.779
+      ],
+      "maxNdc": 0.7788317473007337
+    },
+    {
+      "id": "brasilia",
+      "path": "README",
+      "pick": true,
+      "triangles": 8780,
+      "bytes": 681536,
+      "bounds": [
+        -0.55,
+        0.48,
+        -0.701,
+        0.608
+      ],
+      "maxNdc": 0.701124216372794
+    },
+    {
+      "id": "machu",
+      "path": "README",
+      "pick": true,
+      "triangles": 5928,
+      "bytes": 607925,
+      "bounds": [
+        -0.458,
+        0.528,
+        -0.83,
+        0.667
+      ],
+      "maxNdc": 0.8304064289558905
+    },
+    {
+      "id": "boca",
+      "path": "README",
+      "pick": true,
+      "triangles": 5580,
+      "bytes": 602056,
+      "bounds": [
+        -0.446,
+        0.502,
+        -0.824,
+        0.677
+      ],
+      "maxNdc": 0.8243527561002928
+    }
+  ],
+  "errors": []
+}

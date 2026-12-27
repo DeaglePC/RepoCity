@@ -11,7 +11,7 @@ const roots=['src','scripts','.github','public','dist']
 const textFile=/\.(?:ts|js|mjs|json|css|ya?ml|html|svg)$/
 
 async function authoredFiles() {
-  const files=['README.md','index.html','vite.config.ts','package.json']
+  const files=['README.md','LANDMARKS.md','index.html','vite.config.ts','package.json']
   for(const root of roots) {
     const entries=await readdir(root,{recursive:true,withFileTypes:true})
     for(const entry of entries)if(entry.isFile()&&textFile.test(entry.name))files.push(resolve(entry.parentPath,entry.name))

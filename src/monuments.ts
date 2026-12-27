@@ -2,143 +2,14 @@ import * as T from 'three'
 import type { Building } from './layout'
 import type { Monument } from './landmarks'
 
-type Point=[number,number,number]
-type Finish={paint:string;light?:number;windows?:number}
-const stone:Finish={paint:'#f1e2c6'}
-const ivory:Finish={paint:'#fff3d5',light:.14}
-const steel:Finish={paint:'#b6ced4',light:.12}
-const dark:Finish={paint:'#234856'}
-const glass:Finish={paint:'#428aa1',windows:1}
-const gilt:Finish={paint:'#d89945',light:.47}
-const lamp:Finish={paint:'#fff0b9',light:1.2}
-const beacon:Finish={paint:'#df452e',light:1.1}
-const tau=Math.PI*2
-
-// Author models in units of one plaza width, with vertical positions given
-// as fractions of the roof height. Round features keep their proportions.
-class Structure {
-  private positions:number[]=[]
-  private normals:number[]=[]
-  private colors:number[]=[]
-  private indices:number[]=[]
-  private finishes:number[]=[]
-  private anchors:number[]=[]
-  private site!:Building
-  private transform=new T.Matrix4()
-  private aspect=1
-  private previousColor=new T.Color()
-  private point=new T.Vector3()
-  private normal=new T.Vector3()
-  private normalMatrix=new T.Matrix3()
-  private up=new T.Vector3(0,1,0)
-  private boxShape=new T.BoxGeometry()
-  private pole=new T.CylinderGeometry(1,1,1,6)
-  private ball=new T.SphereGeometry(1,24,16)
-  private wheel=new T.CylinderGeometry(1,1,1,32)
-  readonly ranges:number[]=[]
-
-  begin(b:Building) {
-    this.site=b
-    this.aspect=b.h/b.w
-    this.transform.makeScale(b.w,b.w,b.w).setPosition(b.x,0,b.z)
-    this.box([0,.006,0],[.996,.012,.996],stone)
-    this.box([0,.015,0],[.959,.006,.959],{paint:'#a0a395'})
-  }
-
-  tilt(angle:number,offset:number) {
-    this.transform.multiply(new T.Matrix4().makeTranslation(offset,0,0))
-    this.transform.multiply(new T.Matrix4().makeRotationZ(angle))
-  }
-
-  faceQuay() {
-    this.transform.multiply(new T.Matrix4().makeRotationY(Math.PI/2))
-  }
-
-  shell(points:Point[],triangles:number[],finish:Finish) {
-    const surface=new T.BufferGeometry()
-    surface.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3))
-    surface.setIndex(triangles)
-    surface.computeVertexNormals()
-    this.part(surface,new T.Vector3(),new T.Vector3(1,this.aspect,1),new T.Quaternion(),finish)
-    surface.dispose()
-  }
-
-  private world([x,y,z]:Point) {
-    return new T.Vector3(x,y*this.aspect,z)
-  }
-
-  private part(shape:T.BufferGeometry,center:T.Vector3,scale:T.Vector3,orientation:T.Quaternion,finish:Finish) {
-    const matrix=new T.Matrix4().compose(center,orientation,scale).premultiply(this.transform)
-    this.normalMatrix.getNormalMatrix(matrix)
-    const start=this.positions.length/3
-    const {position,normal}=shape.attributes
-    const paint=this.previousColor.set(finish.paint)
-    const index=shape.index!
-    for(let i=0;i<position.count;i++){
-      this.point.fromBufferAttribute(position,i).applyMatrix4(matrix)
-      this.normal.fromBufferAttribute(normal,i).applyNormalMatrix(this.normalMatrix)
-      this.positions.push(this.point.x,this.point.y,this.point.z)
-      this.normals.push(this.normal.x,this.normal.y,this.normal.z)
-      this.colors.push(paint.r,paint.g,paint.b)
-      this.finishes.push(finish.light??0,finish.windows??0)
-      this.anchors.push(this.site.x,this.site.z,this.site.w,this.site.h)
-    }
-    for(let i=0;i<index.count;i++)this.indices.push(start+index.getX(i))
-  }
-
-  box(center:Point,[w,h,d]:Point,finish:Finish,yaw=0) {
-    this.part(this.boxShape,this.world(center),new T.Vector3(w,h*this.aspect,d),
-      new T.Quaternion().setFromAxisAngle(this.up,yaw),finish)
-  }
-
-  column(center:Point,bottom:number,top:number,h:number,finish:Finish,sides=24) {
-    const shape=new T.CylinderGeometry(top,bottom,1,sides,1,false,sides===4?Math.PI/4:0)
-    this.part(shape,this.world(center),new T.Vector3(1,h*this.aspect,1),new T.Quaternion(),finish)
-    shape.dispose()
-  }
-
-  ring(y:number,radius:number,height:number,finish:Finish,x=0,z=0) {
-    this.part(this.wheel,this.world([x,y,z]),new T.Vector3(radius,height*this.aspect,radius),new T.Quaternion(),finish)
-  }
-
-  ballAt(center:Point,radius:number,finish:Finish) {
-    this.part(this.ball,this.world(center),new T.Vector3(radius,radius,radius),new T.Quaternion(),finish)
-  }
-
-  beam(from:Point,to:Point,radius:number,finish:Finish) {
-    const a=this.world(from),b=this.world(to)
-    const axis=b.clone().sub(a)
-    const size=new T.Vector3(radius,axis.length()+radius*.34,radius)
-    const orientation=new T.Quaternion().setFromUnitVectors(this.up,axis.normalize())
-    this.part(this.pole,a.lerp(b,.5),size,orientation,finish)
-  }
-
-  dial(center:Point,radius:number,normal:Point,finish:Finish) {
-    const orientation=new T.Quaternion().setFromUnitVectors(this.up,new T.Vector3(...normal))
-    this.part(this.wheel,this.world(center),new T.Vector3(radius,.018,radius),orientation,finish)
-  }
-
-  finish() {this.ranges.push(this.indices.length/3)}
-
-  geometry() {
-    const mesh=new T.BufferGeometry()
-    mesh.setIndex(this.indices)
-    mesh.setAttribute('position',new T.Float32BufferAttribute(this.positions,3))
-    mesh.setAttribute('normal',new T.Float32BufferAttribute(this.normals,3))
-    mesh.setAttribute('color',new T.Float32BufferAttribute(this.colors,3))
-    mesh.setAttribute('finish',new T.Float32BufferAttribute(this.finishes,2))
-    mesh.setAttribute('anchor',new T.Float32BufferAttribute(this.anchors,4))
-    this.boxShape.dispose()
-    this.pole.dispose()
-    this.ball.dispose()
-    this.wheel.dispose()
-    return mesh
-  }
-}
-
-function radial(angle:number,radius:number,y:number):Point {
-  return [Math.sin(angle)*radius,y,Math.cos(angle)*radius]
-}
+import {
+  Structure,type Point,stone,ivory,steel,dark,glass,gilt,lamp,beacon,tau,radial,
+} from './landmarks/structure'
+import { skylineModels } from './landmarks/skylines'
+import { asiaModels } from './landmarks/asia'
+import { europeModels } from './landmarks/europe'
+import { southernModels } from './landmarks/south'
+import { americasModels } from './landmarks/americas'
 
 function eiffel(s:Structure) {
   const bronze={paint:'#8f5436',light:.24},copper={paint:'#c7874c',light:.49}
@@ -494,6 +365,7 @@ function giza(s:Structure){
 
 const models:Record<Monument['id'],(structure:Structure)=>void>={
   eiffel,petronas:twins,pearl,clock:bigBen,taipei,needle,khalifa,empire,pisa,opera,taj,giza,
+  ...skylineModels,...asiaModels,...europeModels,...southernModels,...americasModels,
 }
 
 export function monumentGeometry(files:Building[]) {
@@ -509,6 +381,7 @@ export function monumentGeometry(files:Building[]) {
 type Lighting={
   cityNight:{value:number}
   cityCyber:{value:number}
+  cityTime?:{value:number}
   selectedLot:{value:T.Vector2}
   districtBounds:{value:T.Vector4}
   districtTint:{value:number}
@@ -517,7 +390,7 @@ type Lighting={
 export function monumentMaterial(uniforms:Lighting) {
   const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.44,metalness:.12})
   material.onBeforeCompile=shader=>{
-    Object.assign(shader.uniforms,uniforms)
+    Object.assign(shader.uniforms,{cityTime:{value:0}},uniforms)
     const varying=`
       varying vec2 vFinish;
       varying vec3 vLocal;
@@ -540,14 +413,25 @@ export function monumentMaterial(uniforms:Lighting) {
     `)
     shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
       ${varying}
-      uniform float cityNight, cityCyber, districtTint;
+      uniform float cityNight, cityCyber, cityTime, districtTint;
+      float poolRandom(vec2 cell) {
+        vec3 a=fract(vec3(cell.xyx)*vec3(.1031,.11369,.13787));
+        a+=dot(a,a.yzx+19.19);
+        return fract((a.x+a.y)*a.z);
+      }
+      float poolNoise(vec2 p){
+        vec2 cell=floor(p),t=fract(p);
+        t=t*t*(3.-2.*t);
+        return mix(mix(poolRandom(cell),poolRandom(cell+vec2(1,0)),t.x),
+                   mix(poolRandom(cell+vec2(0,1)),poolRandom(cell+vec2(1)),t.x),t.y);
+      }
     `).replace('#include <color_fragment>',`#include <color_fragment>
       float along=abs(vNormalCity.x)>.65?vLocal.z:vLocal.x;
       vec2 grid=vec2(along*16.,vLocal.y*49.);
       vec2 aa=max(fwidth(grid),.001);
       vec2 distanceToEdge=abs(fract(grid)-.5);
       vec2 mask=1.-smoothstep(vec2(.36,.31)-aa*.45,vec2(.36,.31)+aa*.45,distanceToEdge);
-      float facade=(1.-abs(vNormalCity.y))*vFinish.y;
+      float facade=(1.-abs(vNormalCity.y))*max(vFinish.y,0.);
       float detail=1.-smoothstep(.48,1.15,max(aa.x,aa.y));
       float pane=mask.x*mask.y*facade*detail;
       float level=smoothstep(.05,.94,vLocal.y);
@@ -565,6 +449,17 @@ export function monumentMaterial(uniforms:Lighting) {
       totalEmissiveRadiance+=vColor.rgb*(.024+.105*level+.065*cityNight);
       totalEmissiveRadiance+=vec3(.078,.33,.204)*vSelected*foundation;
     `).replace('#include <opaque_fragment>',`
+      if(vFinish.y<-.5){
+        vec2 p=vLocal.xz;
+        float ripple=poolNoise(vec2(p.x*17.+p.y*4.,p.y*52.-p.x*11.)+cityTime*vec2(.47,.91));
+        float small=poolNoise(vec2(p.y*39.+p.x*24.,p.y*68.+p.x*86.)+cityTime*vec2(.81,-1.1));
+        float glitter=smoothstep(.73,.94,.61*ripple+.39*small);
+        float wave=.49+.36*ripple+.16*small;
+        vec3 pool=mix(vec3(.021,.205,.236),vec3(.009,.043,.092),cityNight);
+        vec3 glint=mix(vec3(.95,.81,.55),vec3(.32,.81,1.),cityCyber);
+        outgoingLight=(pool*wave+glint*glitter*.19)*(.33+.67*abs(vNormalCity.y))+
+          min(outgoingLight,vec3(.22))*.21;
+      }
       float gray=dot(outgoingLight,vec3(.2126,.7152,.0722));
       outgoingLight=mix(outgoingLight,vec3(gray)*vec3(.61,.69,.74),vOutside*districtTint*.78);
       #include <opaque_fragment>

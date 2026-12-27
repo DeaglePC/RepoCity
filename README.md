@@ -1,6 +1,6 @@
 # RepoCity
 
-[Open RepoCity on GitHub Pages](https://deaglepc.github.io/RepoCity/) · [Explore the twelve landmarks](screenshots/landmarks.png)
+[Open RepoCity on GitHub Pages](https://deaglepc.github.io/RepoCity/) · [All 62 landmarks](screenshots/landmarks.png) · [Location index](LANDMARKS.md)
 
 [![A waterfront city generated from the files in shadcn-ui/ui](public/og-cover.png)](https://deaglepc.github.io/RepoCity/)
 
@@ -21,11 +21,27 @@ Enter `owner/repository` or its GitHub URL. Drag to orbit, scroll or pinch to zo
 
 - Choose the compass or press **M** for an overhead map. Select a district label to focus the area. Its search button limits results to that directory.
 - Use **Ctrl+K** or **Cmd+K** for repository search, or select the file and district counts to open a filtered list.
-- Landmarks appear automatically when the city opens. Select a skyline nameplate to fly to the building, or press **L** to browse all landmarks by name, city, or file. The label toggle hides the nameplates. **Shuffle landmarks** changes the collection and **Original set** restores the group drawn when you opened this city.
+- Landmarks appear automatically when the city opens. Select a skyline nameplate to fly to a building, or press **L** to see the landmarks in this city. The label toggle hides the nameplates. **Shuffle landmarks** advances the collection and **Original set** restores the group drawn when you opened this city.
 - Press **H** to hide or restore controls. **Escape** clears the selection or stops a tour.
 - In drone mode, click the city for mouse look and move with **WASD** or the arrow keys. Use **Q** to descend, **E** or **Space** to ascend, **Shift** for speed, and **Escape** to return to orbit. On touchscreens, drag to look around and use the on-screen flight controls.
 
-Each city can host up to six of twelve world landmarks. They are procedural miniatures with stylized proportions. Each one represents a real file chosen for its role, size, and location. Opening a repository, selecting a preset, or reloading the page draws a random collection. A wide waterfront lot can host a low building such as the Sydney Opera House. Narrow lots favor towers. Browsing, changing light, and exporting keep that collection in place. The app remembers the last landmark IDs for each repository in sessionStorage to favor different designs on the next visit. If storage is blocked, it can remember them only until you reload. Landmark designs can change without moving files or streets.
+## Explore the world catalog
+
+Choose **World catalog** under **Landmarks** to browse 62 procedural miniatures across six continents. Search by name, local alias, city, country, or continent. Selecting **Place** swaps the design on the main plaza and flies to its file. Selecting a building already in the city takes you to its current lot. Use the arrows in the inspector to visit neighboring landmarks.
+
+The 50 additions to the original collection are grouped into five illustrated sheets.
+
+1. [Modern skylines](screenshots/landmarks-new-1.png)
+2. [Asian landmarks](screenshots/landmarks-new-2.png)
+3. [European monuments](screenshots/landmarks-new-3.png)
+4. [Africa and Oceania](screenshots/landmarks-new-4.png)
+5. [The Americas](screenshots/landmarks-new-5.png)
+
+Every landmark represents a real file chosen for its role, size, and location. Opening a repository, choosing a preset, or reloading the page draws a new collection. The city accommodates up to eight landmarks, subject to the number and spacing of suitable sites. Narrow lots favor towers. Larger cities also reserve waterfront sites for broader structures. At most two nameplates appear in the opening view. Browsing, changing the light, and exporting preserve the selection. Switching designs leaves files and streets in place.
+
+The app keeps the last 18 landmark IDs for each repository in sessionStorage to favor different designs on the next visit. With storage blocked it can remember them only until you reload. The models are original, stylized geometry generated locally. The catalog preview sprite is rendered from the same meshes.
+
+## More views and controls
 
 The mountain icon opens two experimental views of the selected repository. Terrain maps the current folder onto an alpine shoreline, with higher ridges for larger folders. Select a region or its name to explore it. Mechanical Cutaway shows the same items as components on a board. Both views support file search and breadcrumb navigation. Direct links use `?view=terrain` and `?view=machine`.
 
@@ -59,7 +75,11 @@ With preview running in another terminal, run `npm run verify`. Set `REPOCITY_UR
 
 The check verifies WebGL, preset switching, lighting, picking, file and district search, the overhead map, touch and keyboard flight, label and HUD toggles, PNG and WebM downloads, GitHub rate-limit handling, token storage, and offline presets. It measures full-frame draw calls and browser frame intervals while moving the camera through a 10,000-building synthetic city. Chromium reports its actual graphics adapter in `screenshots/verification.json`. Frame intervals depend on the browser, GPU, viewport, and display configuration. Run `node scripts/verify-worlds.mjs` with the same preview URL to test both experimental views.
 
-The run saves the three desktop themes, phone overview, inspected facade, landmark close-up, waterfront view, and performance report in `screenshots/`. Run `node scripts/verify-landmarks.mjs` to visit all twelve designs in the actual inspector, check their file associations, and render `screenshots/landmarks.png`. The performance test counts every distinct file across the instanced buildings and the shared landmark mesh. It includes shadow and reflection draws.
+The run saves the three desktop themes, phone overview, inspected facade, landmark close-up, waterfront view, and performance report in `screenshots/`. The moving-camera test deliberately includes detailed towers and temples, counting each distinct file in the instanced buildings and shared landmark mesh. It includes shadow and reflection draws.
+
+Run `node scripts/render-icons.mjs` before building if you change the catalog or geometry. After building, run `node scripts/verify-landmarks.mjs` against the preview to select, focus and raycast each of the 62 designs. This captures the complete collection and the five new sheets. The portraits use the same single-file island to keep the skyline clear. The public site has no dependency on the test harness.
+
+Run `node scripts/verify-catalog.mjs` for a second check using only the visible interface. It visits all 62 models in the populated city, checks the actual file links, and tests the phone and offline layouts. It also works with `REPOCITY_URL` set to the deployed site.
 
 The ignored `output/` directory contains a downloaded share card and eight-second WebM, decoded flythrough frames, fixed-camera water motion samples, and alternate preset and close-up views. The Open Graph cover comes from the live WebGL canvas and is saved to `public/og-cover.png`. Run `npm run build` again to copy the updated cover into `dist/`.
 

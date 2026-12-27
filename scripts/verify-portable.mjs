@@ -31,7 +31,7 @@ try{
   await view('#landmark-pins button').first().waitFor()
   await choose('#browse-landmarks')
   const next=await collection()
-  assert.equal(next.filter(m=>!first.some(a=>m.id===a.id)).length,5)
+  assert.equal(next.filter(m=>!first.some(a=>m.id===a.id)).length,6)
   await choose('[data-monument='+next[0].id+']')
   assert.equal(await name(),next[0].name)
   await choose('#next-monument')
@@ -43,6 +43,16 @@ try{
   await choose('#reset-landmarks')
   await choose('#browse-landmarks')
   assert.deepEqual(await collection(),next)
+  await choose('#world-catalog')
+  assert.equal(await view('[data-catalog-id]').count(),62)
+  const sprite=await view('.model-preview').first().evaluate(el=>getComputedStyle(el).backgroundImage.slice(0,32))
+  assert(sprite.includes('data:image/webp'),'Portable thumbnails must be embedded')
+  for(const [id,label] of [['heaven','Temple of Heaven'],['redeemer','Christ the Redeemer'],['boca','La Bombonera']]){
+    await choose('[data-catalog-id="'+id+'"]')
+    assert.equal(await name(),label)
+    await choose('#monument-gallery')
+    await choose('#world-catalog')
+  }
   await choose('#close-search')
   for(const [index,repo] of ['shadcn-ui/ui','stablyai/orca','mrdoob/three.js','shadcn-ui/ui'].entries()){
     await view('[data-preset]').nth(index%3).click()
@@ -69,5 +79,5 @@ try{
   assert(image.length>150000)
   assert.deepEqual(errors,[])
   assert.deepEqual(extraRequests,[])
-  console.log('The single file passed offline with all presets, themes, landmark controls, experimental views, and a 1600 x 900 PNG.')
+  console.log('The single file passed offline with the 62-model catalog, presets, themes, both experimental views, and a 1600 x 900 PNG.')
 }finally{await browser.close()}

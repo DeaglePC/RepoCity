@@ -25,7 +25,7 @@ function assertFresh(before,after) {
   const positions=rows=>rows.map(([path,,x,z])=>[path,x,z])
   assert.deepEqual(positions(after),positions(before))
   const seen=new Set(before.map(site=>site[1]))
-  assert.equal(after.filter(site=>!seen.has(site[1])).length,5)
+  assert(after.every(site=>!seen.has(site[1])),'All six slots should avoid the previous draw')
 }
 async function checkPins(page){
   await shown(page,'#landmark-pins button:first-child')
@@ -197,7 +197,7 @@ try {
       point.project(city.camera)
       const x=(point.x+1)*innerWidth/2,y=(1-point.y)*innerHeight/2
       const hit=city.pick({clientX:Math.floor(x),clientY:Math.floor(y)})
-      if(hit===files[index])return {x:Math.floor(x),y:Math.floor(y),path:hit.path,name:hit.monument.name,city:hit.monument.city}
+      if(hit===files[index])return {x:Math.floor(x),y:Math.floor(y),path:hit.path,id:hit.monument.id,name:hit.monument.name,city:hit.monument.city}
     }
   })
   assert(landmark,'The featured landmark must be pickable by its visible geometry')
@@ -223,7 +223,7 @@ try {
   assert.equal(await page.locator('[data-monument]').count(),originalSites.length)
   await page.screenshot({path:'output/landmark-list.png'})
   await page.locator('#query').fill(landmark.city)
-  await page.locator('#query').press('Enter')
+  await page.locator('[data-monument="'+landmark.id+'"]').click()
   await text(page,'#monument-name',landmark.name)
   await page.waitForFunction(()=>!window.repoCity.city.path)
   await page.locator('#browse-landmarks').click()
@@ -439,6 +439,8 @@ try {
         app.selectRepo({repo:'repocity/stress',ref:'main',files},-2)
         city.render()
         window.stressLoadMs=performance.now()-start
+        app.draw(['canton','shanghai','gherkin','skytree','lotte','torso','sagrada','lotus','hagia'])
+        city.render()
       }
       app.theme(theme)
       await new Promise(done=>setTimeout(done,1050))
@@ -468,14 +470,15 @@ try {
       const shown=[...city.batches.values()].flat().concat(monuments)
       const distinctFiles=new Set(shown.map(b=>b.path)).size
       return {theme,loadMs:window.stressLoadMs,files:city.plan.buildings.length,instances,distinctFiles,
-        monuments:monuments.length,monumentTriangles,moving:travel>1,
+        monuments:monuments.length,models:monuments.map(b=>b.monument.id),monumentTriangles,moving:travel>1,
         drawCalls:{min:Math.min(...calls),max:Math.max(...calls),refreshCalls},
         submittedTriangles,mainBuildingTriangles,frames:intervals.length,medianMs:percentile(.5),
         p95Ms:percentile(.95),p99Ms:percentile(.99),maxMs:Math.max(...intervals),over16_7Ms:intervals.filter(ms=>ms>16.7).length}
     },theme)
     assert.equal(stats.instances+stats.monuments,10000)
     assert.equal(stats.distinctFiles,10000)
-    assert(stats.monumentTriangles>0)
+    assert(stats.monumentTriangles>100000,'High-detail landmark geometry must be submitted')
+    assert(stats.models.includes('canton')&&stats.models.includes('sagrada')&&stats.models.includes('lotus'))
     assert(stats.moving)
     assert(stats.drawCalls.max<30)
     assert(stats.drawCalls.refreshCalls<30)
@@ -582,6 +585,11 @@ try {
   await text(page,'#repo-name','shadcn-ui/ui')
   assertFresh(originalSites,await sites(page))
   report.landmarks.offlineRefresh=true
+  await page.locator('#browse-landmarks').click()
+  await page.locator('#world-catalog').click()
+  assert.equal(await page.locator('[data-catalog-id]').count(),62)
+  await page.locator('[data-catalog-id=wall]').click()
+  await text(page,'#monument-name','Great Wall at Badaling')
   await page.locator('[data-preset="1"]').click()
   await text(page,'#repo-name','stablyai/orca')
   await context.setOffline(false)
@@ -628,6 +636,15 @@ try {
   await text(mobile,'#monument-name',mobilePin.name)
   await mobile.locator('#monument-gallery').tap()
   await shown(mobile,'#landmark-actions')
+  await mobile.locator('#world-catalog').tap()
+  assert.equal(await mobile.locator('[data-catalog-id]').count(),62)
+  await mobile.screenshot({path:'output/world-catalog-mobile.png'})
+  await mobile.locator('#query').fill('Sagrada Familia')
+  await mobile.locator('[data-catalog-id=sagrada]').tap()
+  await text(mobile,'#monument-name','Sagrada Família')
+  await mobile.waitForFunction(()=>!window.repoCity.city.path)
+  await mobile.screenshot({path:'output/world-catalog-mobile-detail.png'})
+  await mobile.locator('#monument-gallery').tap()
   const low=await mobile.evaluate(()=>window.repoCity.city.monuments.files.find(b=>b.monument.aspect<2).monument)
   await mobile.locator('[data-monument='+low.id+']').tap()
   await mobile.waitForFunction(()=>!window.repoCity.city.path)

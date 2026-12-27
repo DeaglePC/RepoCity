@@ -8,7 +8,7 @@ const prior=process.env.REPOCITY_PRIOR_DIST
 assert(prior,'Set REPOCITY_PRIOR_DIST to a previous production build')
 let root=resolve(prior)
 const current=resolve('dist')
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'}
 const server=createServer(async(request,response)=>{
   try{
     const pathname=new URL(request.url,'http://127.0.0.1').pathname
@@ -44,6 +44,8 @@ try{
   await page.goto(url)
   await page.waitForFunction(()=>navigator.serviceWorker.controller&&window.repoCity?.city.calls>1)
   const old=await modulePath()
+  const readModels=()=>page.evaluate(()=>window.repoCity.city.monuments?.files.map(b=>b.monument.id)??[])
+  const previousModels=await readModels()
   const before=await cachesForApp()
   assert.equal(before.length,1)
 
@@ -51,6 +53,9 @@ try{
   await page.reload()
   await page.waitForFunction(()=>window.repoCity?.city.calls>1)
   const next=await modulePath()
+  const newModels=await readModels()
+  assert.equal(newModels.length,6)
+  assert(newModels.every(id=>!previousModels.includes(id)),'The previous landmark IDs must be respected after an upgrade')
   assert.notEqual(next,old,'An ordinary refresh must load the new entrypoint')
   const activated=await page.evaluate(async before=>{
     for(let i=0;i<80;i++){
@@ -89,10 +94,17 @@ try{
     throw new Error('Updated build failed offline: '+JSON.stringify({errors,failed,cached,documents,entrypoint:await modulePath()}),{cause:error})
   }
   assert.equal(await modulePath(),next)
+  await page.locator('#browse-landmarks').click()
+  await page.locator('#world-catalog').click()
+  const catalogSize=await page.locator('[data-catalog-id]').count()
+  assert.equal(catalogSize,62)
+  await page.locator('[data-catalog-id=canton]').click()
+  assert.equal(await page.locator('#monument-name').textContent(),'Canton Tower')
   await page.locator('[data-preset="1"]').click()
   await page.waitForFunction(()=>document.getElementById('repo-name')?.textContent==='stablyai/orca')
   assert.deepEqual(errors,[])
-  const result={ordinaryRefreshLoadedNewBuild:true,previousEntrypoint:old,newEntrypoint:next,staleCacheRemoved:!after.includes(before[0]),updatedPresetWorksOffline:true}
+  const result={ordinaryRefreshLoadedNewBuild:true,previousEntrypoint:old,newEntrypoint:next,previousModels,newModels,
+    staleCacheRemoved:!after.includes(before[0]),updatedPresetWorksOffline:true,offlineCatalogSize:catalogSize}
   const path='screenshots/verification.json'
   const report=JSON.parse(await readFile(path,'utf8'))
   report.returningVisitor=result

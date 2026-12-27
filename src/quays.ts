@@ -172,6 +172,39 @@ export function quays(plan:CityPlan,night:Light,cyber:Light,groundTint:{value:T.
     put(cx,-.087,cz,w*.985,.17,d*.985,'#f3eee5',0,0,-1)
     const margin=promenade(island)
     if(margin<.20)continue
+    // A single-file repository has a central civic square instead of streets.
+    // Keep four garden courts outside the occupied lot and leave clear axes.
+    const only=plan.buildings.length===1?plan.buildings[0]:undefined
+    if(only?.monument){
+      const extentX=w*.5-margin-.16,extentZ=d*.5-margin-.16
+      const pad=only.w*.5+.29
+      const path=Math.min(.71,only.w*.25)
+      for(const sign of [-1,1]){
+        for(const along of [true,false]){
+          const length=(along?extentZ:extentX)-pad
+          if(length<.15)continue
+          const delta=sign*(pad+length/2)
+          put(cx+(along?0:delta),.012,cz+(along?delta:0),along?path*2:length,.026,along?length:path*2,'#e7ded2')
+          for(const edge of [-1,1])put(cx+(along?edge*path:delta),.026,cz+(along?delta:edge*path),
+            along?.048:length,.011,along?length:.048,'#b08e62',0,0,.12)
+        }
+      }
+      const garden=(x:number,z:number,width:number,depth:number)=>{
+        if(Math.min(depth,width)<.24)return
+        put(x,.027,z,width,.07,depth,'#e2d1b9')
+        put(x,.076,z,width-.14,.047,depth-.14,'#72965e')
+        const radius=Math.min(.197,.21*Math.min(width,depth))
+        for(const sign of [-1,1]){
+          const tx=x+sign*width*.32,tz=z+sign*depth*.32
+          put(tx,.78*radius,tz,radius*.23,radius*1.56,radius*.23,'#795a40')
+          trees.push({x:tx,z:tz,radius,tint:sign>0?'#407557':'#5b8652'})
+        }
+      }
+      for(const i of [-1,1])for(const k of [-1,1]){
+        garden(cx+i*(pad+extentX)*.5,cz+k*(path+extentZ)*.5,extentX-pad-.25,extentZ-path-.32)
+        garden(cx+i*(path+pad)*.5,cz+k*(pad+extentZ)*.5,pad-path-.32,extentZ-pad-.25)
+      }
+    }
     for(const alongX of [true,false]){
       const length=alongX?w:d
       const remaining=length-(alongX?0:margin*2)
@@ -201,7 +234,7 @@ export function quays(plan:CityPlan,night:Light,cyber:Light,groundTint:{value:T.
             put(px,h,pz,.22,.26,.22,'#fce5ac',0,0,1)
             put(px,h+.15,pz,.25,.05,.25,metal)
           }else if(trees.length<3200){
-            const radius=margin*(.35+.18*variation)
+            const radius=margin*(.35+.18*variation)*(only?.monument ? .80 : 1)
             put(px,.071,pz,radius*1.4,.08,radius*1.4,'#668258')
             put(px,radius*.70,pz,radius*.21,radius*1.42,radius*.21,'#674d36')
             trees.push({x:px,z:pz,radius,tint:green[Math.floor(variation*green.length)]})

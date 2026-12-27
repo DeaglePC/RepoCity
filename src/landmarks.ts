@@ -3,23 +3,8 @@ import { entrypoint } from './data'
 import { fileSignature } from './architecture'
 import type { Building, Rect } from './layout'
 
-// Aspect is the visual height / footprint of the miniature, including its crown.
-export const landmarks = [
-  {id:'eiffel',name:'Eiffel Tower',city:'Paris',aspect:2.68,tint:'#b37649'},
-  {id:'petronas',name:'Petronas Twin Towers',city:'Kuala Lumpur',aspect:2.76,tint:'#78afc0'},
-  {id:'pearl',name:'Oriental Pearl Tower',city:'Shanghai',aspect:4.18,tint:'#ca536b'},
-  {id:'clock',name:'Big Ben',city:'London',aspect:4.20,tint:'#c99755'},
-  {id:'taipei',name:'Taipei 101',city:'Taipei',aspect:5.14,tint:'#209384'},
-  {id:'needle',name:'Space Needle',city:'Seattle',aspect:3.83,tint:'#db8051'},
-  {id:'khalifa',name:'Burj Khalifa',city:'Dubai',aspect:5.28,tint:'#568fb4'},
-  {id:'empire',name:'Empire State Building',city:'New York',aspect:3.79,tint:'#ba905c'},
-  {id:'pisa',name:'Leaning Tower of Pisa',city:'Pisa',aspect:2.65,tint:'#d0a178'},
-  {id:'opera',name:'Sydney Opera House',city:'Sydney',aspect:.61,tint:'#539caa'},
-  {id:'taj',name:'Taj Mahal',city:'Agra',aspect:1.03,tint:'#b39260'},
-  {id:'giza',name:'Great Pyramid of Giza',city:'Giza',aspect:.71,tint:'#bd8548'},
-] as const
-
-export type Monument=typeof landmarks[number]
+import { landmarks,type Monument } from './landmarks/catalog'
+export { landmarks,type Monument }
 export type Plot={files:FileEntry[],rect:Rect,path:string}
 
 // Draw once when a repository opens. Prefer new silhouettes to those on the
@@ -32,8 +17,16 @@ export function drawLandmarks(previous:readonly string[]=[],random=Math.random):
     deck[i]=deck[j]
     deck[j]=swap
   }
-  const seen=new Set(previous)
-  return deck.sort((a,b)=>Number(seen.has(a.id))-Number(seen.has(b.id)))
+  const priority=(m:Monument)=>{
+    const age=previous.indexOf(m.id)
+    return age<0?0:previous.length-age
+  }
+  return deck.sort((a,b)=>priority(a)-priority(b))
+}
+
+export function updateHistory(ids:readonly string[],previous:readonly string[]=[]){
+  const valid=new Set<string>(landmarks.map(m=>m.id))
+  return [...new Set([...ids,...previous])].filter(id=>valid.has(id)).slice(0,18)
 }
 
 // Match the gallery order to the left-to-right skyline, including its arrows.
@@ -76,7 +69,7 @@ export type Site=ReturnType<typeof anchor>&{monument:Monument}
 
 export function chooseSites(plots:Plot[],side:number,count:number,order:readonly Monument[],round:number) {
   if(!count||!plots.length)return []
-  const budget=Math.min(6,Math.max(1,Math.ceil(Math.sqrt(count)/15)))
+  const budget=Math.min(8,Math.max(1,Math.ceil(Math.sqrt(count)/15)))
   // A one-file island is a plaza. Scale its centerpiece to the available
   // ground, tapering back to city proportions as the block fills up.
   const room=Math.max(0,(1/Math.sqrt(count)-.125)/.875)
@@ -105,25 +98,25 @@ export function chooseSites(plots:Plot[],side:number,count:number,order:readonly
     sites.push(best)
   }
   if(!sites.length)return []
-  // Prefer towers when the city has no wide waterfront lot. A very small
-  // repository is a plaza in its own right, with room for any silhouette.
+  // Keep the two leading silhouettes tall and give low structures open
+  // shoreline sites. A one-file island can accommodate the entire catalog.
   const low=order.filter(m=>m.aspect<2)
   const tall=order.filter(m=>m.aspect>=2)
   const plaza=sites.length===1&&sites[0].capacity>side*.24
-  // On tight blocks, show the taller designs first but let manual shuffles
-  // cycle through the entire collection, even with just one narrow lot.
-  const deck=plaza ? order : lowSite ? tall : [...tall,...low]
-  const planned:Site[]=[]
-  // Advance through the shuffled deck in coprime strides so every design
-  // is eventually shown even in repositories with only a single usable site.
-  let next=(round*5)%deck.length
   const strength=(site:ReturnType<typeof anchor>)=>site.capacity*(1-.7*Math.abs(site.screen))
   const sorted=[sites[0],...sites.slice(1).sort((a,b)=>strength(b)-strength(a))]
-  for(const site of sorted){
-    const monument=site===lowSite ? low[round%low.length] : deck[next++%deck.length]
-    planned.push({...site,monument})
+  if(sorted.length<3){
+    const deck=plaza?order:[...tall,...low]
+    return sorted.map((site,i)=>({...site,monument:deck[(round*sorted.length+i)%deck.length]}))
   }
-  return planned
+  const secondTower=sorted.slice(1).find(site=>site!==lowSite)
+  const waterfront=sorted.slice(1).filter(site=>site!==secondTower).sort((a,b)=>{
+    const open=(s:ReturnType<typeof anchor>)=>s===lowSite?Infinity:s.capacity*(1+s.z/side*1.5)
+    return open(b)-open(a)
+  })
+  const wide=new Set(waterfront.slice(0,Math.floor((sorted.length+1)/3)))
+  let t=round*(sorted.length-wide.size),l=round*wide.size
+  return sorted.map(site=>({...site,monument:wide.has(site)?low[l++%low.length]:tall[t++%tall.length]}))
 }
 
 // Reserve one lot in its actual parent directory. Partition the L-shaped

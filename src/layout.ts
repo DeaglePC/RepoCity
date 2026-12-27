@@ -49,7 +49,7 @@ function treemap<T>(items: {value:T,weight:number}[], bounds: Rect, place:(item:
   }
 }
 
-export function layout(input: FileEntry[], limit?: number,order:readonly Monument[]=landmarks,round=0) {
+export function layout(input: FileEntry[], limit?: number,order:readonly Monument[]=landmarks,round=0,featured?:Monument) {
   const root = makeNode()
   const visible = prioritize(input,limit)
   for (const file of visible) {
@@ -160,6 +160,9 @@ export function layout(input: FileEntry[], limit?: number,order:readonly Monumen
   }
   if (visible.length) visit(root,{x:-side/2,z:-side*.41,w:side,d:side*.82},'',0,true)
   const sites=chooseSites(plots,side,visible.length,order,round)
+  // A catalog preview swaps only the design on the primary plaza. All
+  // files keep their existing coordinates, size, district, and GitHub URL.
+  if(featured&&sites.length&&!sites.some(s=>s.monument.id===featured.id))sites[0].monument=featured
   const byPlot=new Map(sites.map(site=>[site.plot,site]))
   for(const plot of plots){
     const site=byPlot.get(plot)

@@ -1,63 +1,63 @@
 {
   "initial": {
-    "firstRenderMs": 1788.3999999985099,
+    "firstRenderMs": 1740,
     "webgl2": true,
     "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
   "overview": {
     "horizontal": 0.873899142083048,
     "vertical": 0.6384157601894774,
-    "highestPixels": 203.34980194016828,
+    "highestPixels": 239.7763550914818,
     "islands": 145
   },
   "presets": {
     "shadcn-ui/ui": {
       "horizontal": 0.873899142083048,
       "vertical": 0.6384157601894774,
-      "highestPixels": 203.34980194016828,
+      "highestPixels": 239.7763550914818,
       "islands": 145
     },
     "stablyai/orca": {
       "horizontal": 0.8756485597114919,
-      "vertical": 0.5606707534551959,
-      "highestPixels": 180.4031526926286,
+      "vertical": 0.549873805531093,
+      "highestPixels": 175.46330181050735,
       "islands": 582
     },
     "mrdoob/three.js": {
-      "horizontal": 0.874272663597256,
-      "vertical": 0.6366509149334794,
-      "highestPixels": 230.05248717800924,
+      "horizontal": 0.8739284328746643,
+      "vertical": 0.585302755225309,
+      "highestPixels": 217.2989646321273,
       "islands": 213
     }
   },
   "landmarks": {
     "opening": [
+      "boc",
+      "sail",
+      "lotus",
+      "chrysler",
       "empire",
-      "khalifa",
-      "taj",
-      "pisa",
-      "taipei",
-      "pearl"
+      "shanghai"
     ],
     "nameplates": [
-      "Taipei 101",
-      "Empire State Building"
+      "Bank of China Tower",
+      "Chrysler Building"
     ],
     "onRefresh": [
-      "eiffel",
-      "needle",
-      "opera",
-      "petronas",
-      "clock",
-      "empire"
+      "khalifa",
+      "djenne",
+      "lalibela",
+      "gherkin",
+      "canton",
+      "eiffel"
     ],
     "onReturn": [
-      "taipei",
-      "khalifa",
-      "taj",
-      "pearl",
-      "pisa",
-      "eiffel"
+      "skytree",
+      "sagrada",
+      "borobudur",
+      "torso",
+      "liberty",
+      "taipei"
     ],
     "automatic": true,
     "filePositionsStable": true,
@@ -69,8 +69,8 @@
   },
   "harbor": {
     "fixedCamera": true,
-    "averageChannelDifference": 1.691058460421216,
-    "changedPixelFraction": 0.28195806100217863,
+    "averageChannelDifference": 1.6237608932461831,
+    "changedPixelFraction": 0.27715141612200433,
     "reducedMotionAverageChannelDifference": 0.0000045388525780682645
   },
   "exports": {
@@ -78,49 +78,67 @@
       1600,
       900
     ],
-    "webmSeconds": 8.0011,
-    "webmBytes": 6572293
+    "webmSeconds": 8.0014,
+    "webmBytes": 6879711
   },
   "stress": [
     {
       "theme": 0,
-      "loadMs": 101.30000000447035,
+      "loadMs": 138.5,
       "files": 10000,
-      "instances": 9994,
+      "instances": 9993,
       "distinctFiles": 10000,
-      "monuments": 6,
-      "monumentTriangles": 42200,
+      "monuments": 7,
+      "models": [
+        "lotus",
+        "sagrada",
+        "gherkin",
+        "canton",
+        "shanghai",
+        "skytree",
+        "lotte"
+      ],
+      "monumentTriangles": 173872,
       "moving": true,
       "drawCalls": {
         "min": 21,
         "max": 21,
         "refreshCalls": 27
       },
-      "submittedTriangles": 5100853,
-      "mainBuildingTriangles": 1449368,
-      "frames": 449,
+      "submittedTriangles": 5496733,
+      "mainBuildingTriangles": 1581456,
+      "frames": 448,
       "medianMs": 6.299999999995634,
-      "p95Ms": 6.30000000000291,
+      "p95Ms": 6.399999999994179,
       "p99Ms": 6.400000000001455,
-      "maxMs": 6.5,
+      "maxMs": 7.899999999997817,
       "over16_7Ms": 0
     },
     {
       "theme": 1,
-      "loadMs": 101.30000000447035,
+      "loadMs": 138.5,
       "files": 10000,
-      "instances": 9994,
+      "instances": 9993,
       "distinctFiles": 10000,
-      "monuments": 6,
-      "monumentTriangles": 42200,
+      "monuments": 7,
+      "models": [
+        "lotus",
+        "sagrada",
+        "gherkin",
+        "canton",
+        "shanghai",
+        "skytree",
+        "lotte"
+      ],
+      "monumentTriangles": 173872,
       "moving": true,
       "drawCalls": {
         "min": 22,
         "max": 22,
         "refreshCalls": 28
       },
-      "submittedTriangles": 5103053,
-      "mainBuildingTriangles": 1449368,
+      "submittedTriangles": 5498933,
+      "mainBuildingTriangles": 1581456,
       "frames": 449,
       "medianMs": 6.299999999995634,
       "p95Ms": 6.30000000000291,
@@ -130,25 +148,34 @@
     },
     {
       "theme": 2,
-      "loadMs": 101.30000000447035,
+      "loadMs": 138.5,
       "files": 10000,
-      "instances": 9994,
+      "instances": 9993,
       "distinctFiles": 10000,
-      "monuments": 6,
-      "monumentTriangles": 42200,
+      "monuments": 7,
+      "models": [
+        "lotus",
+        "sagrada",
+        "gherkin",
+        "canton",
+        "shanghai",
+        "skytree",
+        "lotte"
+      ],
+      "monumentTriangles": 173872,
       "moving": true,
       "drawCalls": {
         "min": 21,
         "max": 21,
         "refreshCalls": 27
       },
-      "submittedTriangles": 5100853,
-      "mainBuildingTriangles": 1449368,
-      "frames": 449,
-      "medianMs": 6.299999999995634,
-      "p95Ms": 6.30000000000291,
+      "submittedTriangles": 5496733,
+      "mainBuildingTriangles": 1581456,
+      "frames": 448,
+      "medianMs": 6.200000000004366,
+      "p95Ms": 6.400000000001455,
       "p99Ms": 6.400000000001455,
-      "maxMs": 6.400000000001455,
+      "maxMs": 8.099999999998545,
       "over16_7Ms": 0
     }
   ],
@@ -163,20 +190,20 @@
     "repo": "octocat/Hello-World",
     "files": "1",
     "autoRedraw": [
-      "opera",
-      "empire"
+      "sail",
+      "taj"
     ],
     "singleLandmark": {
-      "horizontal": 0.7940051459360158,
-      "vertical": 0.6499259605839234,
-      "highestPixels": 279.8417782838606,
+      "horizontal": 0.6642814843218491,
+      "vertical": 0.6901918618768709,
+      "highestPixels": 395.2352147976626,
       "islands": 1
     }
   },
   "mobile": {
     "horizontal": 0.8779725260634154,
     "vertical": 0.406852485253333,
-    "highestPixels": 50.369052662909354,
+    "highestPixels": 47.82295621771923,
     "islands": 145
   },
   "navigation": {
@@ -189,7 +216,7 @@
   },
   "audit": {
     "literalHanCharacters": 0,
-    "textFiles": 45,
+    "textFiles": 56,
     "snapshots": [
       {
         "repo": "shadcn-ui/ui",
@@ -217,9 +244,26 @@
   "consoleErrors": [],
   "returningVisitor": {
     "ordinaryRefreshLoadedNewBuild": true,
-    "previousEntrypoint": "./assets/index-BneRHXts.js",
-    "newEntrypoint": "./assets/index-Bh4HXbcN.js",
+    "previousEntrypoint": "./assets/index-Bh4HXbcN.js",
+    "newEntrypoint": "./assets/index-7mp0X_Nz.js",
+    "previousModels": [
+      "taipei",
+      "eiffel",
+      "taj",
+      "pisa",
+      "pearl",
+      "khalifa"
+    ],
+    "newModels": [
+      "petronas",
+      "harbour",
+      "canberra",
+      "needle",
+      "gherkin",
+      "cn"
+    ],
     "staleCacheRemoved": true,
-    "updatedPresetWorksOffline": true
+    "updatedPresetWorksOffline": true,
+    "offlineCatalogSize": 62
   }
 }

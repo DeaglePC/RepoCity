@@ -11,6 +11,7 @@ import { quays } from './quays'
 import { horizon } from './horizon'
 import { profileFor, profileNames, buildingGeometry, facadeMaterial } from './buildings'
 import { buildingTop,bySkyline } from './landmarks'
+import { viewAngle } from './landmarks/catalog'
 import { monumentGeometry, monumentMaterial } from './monuments'
 
 export const themes = [
@@ -126,7 +127,7 @@ export class City {
       this.hover?.(undefined,0,0)
     })
     const lighting={
-      cityBase:this.base,cityNight:this.night,cityCyber:this.cyber,
+      cityBase:this.base,cityNight:this.night,cityCyber:this.cyber,cityTime:this.clock,
       selectedLot:this.selectedLot,districtBounds:this.districtBounds,districtTint:this.districtTint,
     }
     this.facade=facadeMaterial(lighting)
@@ -298,6 +299,7 @@ export class City {
     }
     const side=plan.side
     this.span.value=side
+    this.sun.shadow.normalBias=Math.min(.22,side*.0018)
     this.sun.position.set(-side*.447214,side*.52,-side*.894427)
     const shadow=this.sun.shadow.camera
     shadow.left=-side*.76;shadow.right=side*.76;shadow.top=side*.76;shadow.bottom=-side*.76;shadow.far=side*3
@@ -455,7 +457,7 @@ export class City {
     this.dirty=true
   }
 
-  private framedDistance(target:T.Vector3,direction:T.Vector3,aspect:number,points=this.framingPoints,verticalLimit=.78) {
+  private framedDistance(target:T.Vector3,direction:T.Vector3,aspect:number,points=this.framingPoints,verticalLimit=.78,padding=2) {
     const across=new T.Vector3(direction.z,0,-direction.x).normalize()
     const up=new T.Vector3().crossVectors(direction,across)
     const vfov=Math.tan(T.MathUtils.degToRad(this.camera.fov/2))
@@ -468,7 +470,7 @@ export class City {
       distance=Math.max(distance,projectedDepth+Math.max(horizontal,vertical))
     }
     for(const {x,y,z} of points) include(x,y,z)
-    return distance+2
+    return distance+padding
   }
 
   private framingPoints:T.Vector3[]=[]
@@ -629,7 +631,9 @@ export class City {
     const isBuilding='h' in item
     const x=item.x+(isBuilding?0:item.w/2),z=item.z+(isBuilding?0:item.d/2)
     const size=isBuilding?Math.max(2,item.h*(item.monument?1.68:1.56),item.w*1.9,item.d*1.9):Math.max(8,item.w,item.d)
-    const targetHeight=this.camera.aspect>=.82 ? .52 : isBuilding&&item.monument ? .18 : .38
+    const model=isBuilding&&item.monument
+    const center=model ? Math.min(.49,.306+model.aspect*.077) : .52
+    const targetHeight=this.camera.aspect>=.82 ? center : model ? .18 : .38
     const target=new T.Vector3(x,isBuilding?item.h*targetHeight:1,z)
     const destination=isBuilding
       ? this.focusPosition(item,target,size)
@@ -689,18 +693,27 @@ export class City {
     // dome alone can be clear while a nearby roof hides an entire minaret.
     const steps=[0,-.4,.4]
     const probes=broad ? steps.flatMap(x=>steps.map(z=>[x,z])) : building.monument ? [[0,0],[-.35,0],[.35,0]] : [[0,0]]
-    const pitches=building.monument ? [broad ? .37 : .32,.51,.73,1.07] : [.61,1.07,1.64,2.9]
+    const {yaw:preferredYaw,pitch:preferredPitch}=building.monument?viewAngle(building.monument):{yaw:.6,pitch:.61}
+    const pitches=building.monument ? [preferredPitch,...[.51,.73,1.07].filter(p=>p>preferredPitch)] : [.61,1.07,1.64,2.9]
     const offsets=broad?[0,-1,1,-2,2,-3,3,-4,4,-5,5,-6,6,-7,7,8]:[0,1,-1,2,-2,3,-3,4]
-    // View overlapping sails and pyramid faces on the diagonal. Domes
-    // and minarets are most legible on a more symmetrical approach.
-    const preferredYaw=building.monument?.id==='taj' ? Math.PI/2 : broad ? 2.18 : building.monument ? .40 : .60
+    // Corners of a wide plaza can project well below its entrance. Protect
+    // the nearest edge as well as the crown on diagonal and elevated views.
+    const envelope:T.Vector3[]=[]
+    if(building.monument){
+      for(const dx of [-.5,.5])for(const dz of [-.5,.5]){
+        envelope.push(new T.Vector3(building.x+dx*building.w,0,building.z+dz*building.d))
+        envelope.push(new T.Vector3(building.x+dx*building.w*.85,building.h*.86,building.z+dz*building.d*.85))
+      }
+      envelope.push(new T.Vector3(building.x,building.h*1.035,building.z))
+    }
     let alternative:T.Vector3|undefined
     let penalty=Infinity
     for(const pitch of pitches){
       for(const offset of offsets){
         const yaw=preferredYaw+offset*Math.PI/(broad?8:4)
         const direction=new T.Vector3(Math.sin(yaw),pitch,Math.cos(yaw)).normalize()
-        const camera=target.clone().addScaledVector(direction,distance)
+        const fit=envelope.length?this.framedDistance(target,direction,this.camera.aspect,envelope,.844,0):0
+        const camera=target.clone().addScaledVector(direction,Math.max(fit,distance))
         let blocked=0
         for(const [x,z] of probes){
           center.x=building.x+building.w*(broad?x:x*Math.cos(yaw))

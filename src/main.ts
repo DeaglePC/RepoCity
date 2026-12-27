@@ -4,7 +4,8 @@ import './style.css'
 import { City, themes } from './city'
 import { fileUrl, language, liveRepo, unpackSnapshot, type Repo } from './data'
 import { layout, type Building, type District } from './layout'
-import { bySkyline,drawLandmarks,type Monument } from './landmarks'
+import { bySkyline,drawLandmarks,landmarks,updateHistory,type Monument } from './landmarks'
+import {matchesLandmark,searchText} from './landmarks/catalog'
 import { fileSignature } from './architecture'
 import ui from './snapshots/ui.json'
 import fixDuration from 'fix-webm-duration'
@@ -46,7 +47,7 @@ const presets = [async()=>firstRepo,async()=>unpackSnapshot((await import('./sna
 const q = <E extends HTMLElement = HTMLElement>(id:string) => document.getElementById(id) as E
 const button=(id:string,name:string,glyph:string)=>`<button id="${id}" class="tool" type="button" aria-label="${name}" title="${name}">${glyph}</button>`
 const shortcut=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
-const outlines:Record<Monument['id'],string>={
+const outlines:Partial<Record<Monument['id'],string>>={
   eiffel:icons.monument,
   petronas:icon('<path d="M4 21V9l2-3 1-4 1 4 2 3v12Zm10 0V9l2-3 1-4 1 4 2 3v12ZM10 13h4m-4 2h4M4 11h6m4 0h6"/>'),
   pearl:icon('<path d="M12 2v3m0 5v3m-4 8 2-2m6 2-2-2M7 16h10M9 7h6"/><circle cx="12" cy="7.5" r="2.5"/><circle cx="12" cy="16.5" r="4"/>'),
@@ -61,6 +62,12 @@ const outlines:Record<Monument['id'],string>={
   giza:icon('<path d="M2 18 11 5l11 13-7 2Zm9-13 4 15m-7-10 5 1 2-1"/>'),
 }
 const presetNames=['shadcn/ui','Orca','three.js']
+
+function thumbnail(model:Monument) {
+  const index=landmarks.indexOf(model)
+  const x=(index%8)*100/7,y=Math.floor(index/8)*100/7
+  return '<i class="model-preview" aria-hidden="true" style="background-position:'+x+'% '+y+'%"></i>'
+}
 
 q('app').innerHTML=`
 <div id="hud">
@@ -147,6 +154,13 @@ q('app').innerHTML=`
 <dialog id="search-dialog" class="glass" aria-label="Explore repository">
   <div class="dialog-head">${icons.search}<input aria-label="Find a file or folder" id="query" placeholder="Find a file or folder…" autocomplete="off">${button('close-search','Close search',icons.close)}</div>
   <div id="search-tools"><div id="scope"></div><button type="button" data-filter="all">All</button><button type="button" data-filter="folders">Districts</button><button type="button" data-filter="files">Files</button><button type="button" data-filter="landmarks">Landmarks</button></div>
+  <section id="landmark-modes" hidden>
+    <div class="collection-tabs" role="group" aria-label="Landmark collection">
+      <button type="button" id="city-catalog">In this city</button>
+      <button type="button" id="world-catalog">World catalog · ${landmarks.length}</button>
+    </div>
+    <p id="catalog-hint" hidden>Choose a landmark to place on the main plaza and fly there.</p>
+  </section>
   <ul id="results"></ul>
   <div id="landmark-actions" hidden>
     <button type="button" id="shuffle-landmarks">${icons.shuffle} Shuffle landmarks</button>
@@ -179,6 +193,8 @@ let district:District|undefined
 let touring=false
 let landmarkDeck:Monument[]
 let landmarkRound=0
+let featuredModel:Monument|undefined
+let browsingWorld=false
 const recentLandmarks=new Map<string,string[]>()
 const landmarkKey=()=> 'repocity-landmarks-'+fileSignature(repo.repo.toLowerCase())
 const count=new Intl.NumberFormat('en-US')
@@ -225,7 +241,7 @@ function updateLandmarkPins(){
       const pin=document.createElement('button')
       pin.type='button'
       pin.className='glass'
-      pin.innerHTML=outlines[model.id]
+      pin.innerHTML=outlines[model.id]??thumbnail(model)
       pin.append(model.name)
       pin.title='Fly to '+model.name+' in '+model.city
       pin.style.setProperty('--monument',model.tint)
@@ -313,20 +329,23 @@ function selectRepo(next:Repo,index:number) {
   active=index
   const key=landmarkKey()
   const previous=recentLandmarks.get(key)??readSession(key)?.split(',')
+  if(previous)recentLandmarks.set(key,previous)
   landmarkDeck=drawLandmarks(previous??city.monuments?.files.map(b=>b.monument!.id))
   setCollection(0)
 }
 
-function setCollection(round:number){
+function setCollection(round:number,featured?:Monument){
   if(exporting)return
   landmarkRound=round
+  featuredModel=featured
   clearSelection()
   if(searchDialog.open)searchDialog.close()
-  const plan=layout(repo.files,undefined,landmarkDeck,round)
+  const plan=layout(repo.files,undefined,landmarkDeck,round,featured)
   city.load(plan)
   const ids=city.monuments?.files.map(b=>b.monument!.id)??[]
-  recentLandmarks.set(landmarkKey(),ids)
-  writeSession(landmarkKey(),ids.join(','))
+  const history=updateHistory(ids,recentLandmarks.get(landmarkKey()))
+  recentLandmarks.set(landmarkKey(),history)
+  writeSession(landmarkKey(),history.join(','))
   const monuments=ids.length
   q('browse-landmarks').hidden=!monuments
   q('landmark-count').textContent=monuments+(monuments===1?' landmark':' landmarks')
@@ -479,6 +498,7 @@ const openSearch=(mode:Filter='all',within?:District)=>{
   if(exporting || searchDialog.open)return
   if(city.drone){city.setDrone(false);updateDrone()}
   filter=mode
+  browsingWorld=false
   scope=within
   query.value=''
   updateResults()
@@ -489,11 +509,20 @@ q('find').onclick=()=>openSearch()
 q('browse-files').onclick=()=>openSearch('files')
 q('browse-districts').onclick=()=>openSearch('folders')
 q('browse-landmarks').onclick=q('monument-gallery').onclick=()=>openSearch('landmarks')
+for(const id of ['city-catalog','world-catalog']){
+  q(id).onclick=()=>{
+    browsingWorld=id==='world-catalog'
+    query.value=''
+    updateResults()
+    query.focus()
+  }
+}
 q('shuffle-landmarks').onclick=()=>setCollection(landmarkRound+1)
 q('reset-landmarks').onclick=()=>setCollection(0)
 q('in-district').onclick=()=>openSearch('all',district)
 document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(el=>el.onclick=()=>{
   filter=el.dataset.filter as Filter
+  browsingWorld=false
   updateResults()
   query.focus()
 })
@@ -520,6 +549,35 @@ q('clear-token').onclick=()=>updateToken('')
 
 let chosen:HTMLButtonElement[]=[]
 let highlighted=0
+
+function showModel(model:Monument){
+  searchDialog.close()
+  const placed=()=>city.monuments?.files.find(b=>b.monument===model)
+  if(!placed())setCollection(landmarkRound,model)
+  const building=placed()
+  if(building)focusOn(building)
+}
+
+function catalogRow(model:Monument,inCity:boolean){
+  const row=document.createElement('li'),control=document.createElement('button')
+  control.type='button'
+  control.dataset.catalogId=model.id
+  control.innerHTML=thumbnail(model)
+  const meta=document.createElement('div'),title=document.createElement('strong'),location=document.createElement('span')
+  title.textContent=model.name
+  location.textContent=model.city+' · '+model.country
+  meta.append(title,location)
+  const status=document.createElement('small')
+  status.textContent=inCity?'In city':'Place'
+  status.className=inCity?'in-city':'place'
+  control.title=(inCity?'Fly to ':'Place and fly to ')+model.name
+  control.append(meta,status)
+  control.onclick=()=>showModel(model)
+  row.append(control)
+  q('results').append(row)
+  return control
+}
+
 function updateResults() {
   const term=query.value.toLowerCase().trim()
   const plan=city.plan!
@@ -540,15 +598,23 @@ function updateResults() {
   const matches=(item:Building|District)=>{
     if(!inScope(item))return false
     if(item.path.toLowerCase().includes(term))return true
-    return 'h' in item&&item.monument&&[item.monument.name,item.monument.city].some(s=>s.toLowerCase().includes(term))
+    return 'h' in item&&item.monument&&matchesLandmark(item.monument,term)
   }
   const onlyLandmarks=filter==='landmarks'
-  query.placeholder=onlyLandmarks?'Find a landmark or city…':'Find a file or folder…'
-  query.setAttribute('aria-label',onlyLandmarks?'Find a landmark or city':'Find a file or folder')
+  const catalog=onlyLandmarks&&browsingWorld&&!scope
+  const present=new Set(city.monuments?.files.map(b=>b.monument!.id))
+  query.placeholder=onlyLandmarks?(innerWidth<400?'Search landmarks…':'Find a landmark, city, or country…'):'Find a file or folder…'
+  query.setAttribute('aria-label',onlyLandmarks?'Find a landmark, city, or country':'Find a file or folder')
+  q('landmark-modes').hidden=!onlyLandmarks||Boolean(scope)
+  q('city-catalog').textContent='In this city · '+present.size
+  q('city-catalog').setAttribute('aria-pressed',String(!catalog))
+  q('world-catalog').setAttribute('aria-pressed',String(catalog))
+  q('catalog-hint').hidden=!catalog
+  searchDialog.classList.toggle('world-catalog',catalog)
   q('landmark-actions').hidden=!onlyLandmarks||Boolean(scope)
-  q('reset-landmarks').hidden=landmarkRound===0
+  q('reset-landmarks').hidden=!featuredModel&&landmarkRound===0
   const folders=filter==='files'||onlyLandmarks?[]:plan.districts.filter(d=>matches(d)&&(term||d.depth===(scope?scope.depth+1:0)))
-  const files=filter==='folders'?[]:plan.buildings.filter(b=>(!onlyLandmarks||b.monument)&&matches(b))
+  const files=filter==='folders'||catalog?[]:plan.buildings.filter(b=>(!onlyLandmarks||b.monument)&&matches(b))
   if(!term){
     folders.sort((a,b)=>b.count-a.count)
     files.sort(onlyLandmarks?bySkyline:(a,b)=>b.size-a.size)
@@ -569,7 +635,7 @@ function updateResults() {
     control.type='button'
     const file='h' in item
     const monument=file?item.monument:undefined
-    control.innerHTML=monument?outlines[monument.id]:file?icons.file:icons.folder
+    control.innerHTML=monument?thumbnail(monument):file?icons.file:icons.folder
     label.textContent=item.path
     meta.textContent=file?language(item.path)[0]:count.format(item.count)+(item.count===1?' file':' files')
     if(monument){
@@ -591,10 +657,16 @@ function updateResults() {
     list.append(row)
     return control
   })
-  if(!chosen.length||options.length>chosen.length){
+  if(!scope&&(catalog||term.length>=2&&(onlyLandmarks||filter==='all'))){
+    const world=landmarks.filter(m=>(catalog||!present.has(m.id))&&matchesLandmark(m,term))
+    const key=searchText(term)
+    world.sort((a,b)=>Number(searchText(b.name)===key)-Number(searchText(a.name)===key)||a.name.localeCompare(b.name,'en'))
+    for(const model of world)chosen.push(catalogRow(model,present.has(model.id)))
+  }
+  if(!chosen.length||options.length>80){
     const note=document.createElement('li')
     note.textContent=chosen.length
-      ? 'Showing the first '+chosen.length+' of '+count.format(options.length)+'. Type to narrow the list.'
+      ? 'Showing the first 80 of '+count.format(options.length)+' file and folder matches. Type to narrow the list.'
       : onlyLandmarks?'No landmarks match this search.':'No matching files or folders.'
     list.append(note)
   }
@@ -791,7 +863,15 @@ const params=new URLSearchParams(location.search)
 const view=params.get('view')
 if(view==='terrain'||view==='machine')void showWorlds(view)
 if(params.has('verify')&&['localhost','127.0.0.1'].includes(location.hostname)) {
-  Object.assign(window,{repoCity:{city,snap,selectRepo,theme}})
+  // Reproducible heavy geometry for the moving-camera test, using the
+  // same planner, buffers, materials, shadow passes and picker as a visit.
+  const draw=(ids:string[])=>{
+    const chosen=ids.map(id=>landmarks.find(m=>m.id===id)!)
+    if(chosen.some(m=>!m)||new Set(chosen).size!==ids.length)throw Error('Invalid selection')
+    landmarkDeck=[...chosen,...landmarks.filter(m=>!chosen.includes(m))]
+    setCollection(0)
+  }
+  Object.assign(window,{repoCity:{city,snap,selectRepo,theme,landmarks,draw}})
 }
 if(import.meta.env.PROD && 'serviceWorker' in navigator){
   navigator.serviceWorker.register(new URL('sw.js',document.baseURI),{updateViaCache:'none'}).catch(()=>{})

@@ -1,0 +1,225 @@
+{
+  "initial": {
+    "firstRenderMs": 1788.3999999985099,
+    "webgl2": true,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "overview": {
+    "horizontal": 0.873899142083048,
+    "vertical": 0.6384157601894774,
+    "highestPixels": 203.34980194016828,
+    "islands": 145
+  },
+  "presets": {
+    "shadcn-ui/ui": {
+      "horizontal": 0.873899142083048,
+      "vertical": 0.6384157601894774,
+      "highestPixels": 203.34980194016828,
+      "islands": 145
+    },
+    "stablyai/orca": {
+      "horizontal": 0.8756485597114919,
+      "vertical": 0.5606707534551959,
+      "highestPixels": 180.4031526926286,
+      "islands": 582
+    },
+    "mrdoob/three.js": {
+      "horizontal": 0.874272663597256,
+      "vertical": 0.6366509149334794,
+      "highestPixels": 230.05248717800924,
+      "islands": 213
+    }
+  },
+  "landmarks": {
+    "opening": [
+      "empire",
+      "khalifa",
+      "taj",
+      "pisa",
+      "taipei",
+      "pearl"
+    ],
+    "nameplates": [
+      "Taipei 101",
+      "Empire State Building"
+    ],
+    "onRefresh": [
+      "eiffel",
+      "needle",
+      "opera",
+      "petronas",
+      "clock",
+      "empire"
+    ],
+    "onReturn": [
+      "taipei",
+      "khalifa",
+      "taj",
+      "pearl",
+      "pisa",
+      "eiffel"
+    ],
+    "automatic": true,
+    "filePositionsStable": true,
+    "filePicking": true,
+    "citySearch": true,
+    "shuffleAndReset": true,
+    "offlineRefresh": true,
+    "storageRestricted": true
+  },
+  "harbor": {
+    "fixedCamera": true,
+    "averageChannelDifference": 1.691058460421216,
+    "changedPixelFraction": 0.28195806100217863,
+    "reducedMotionAverageChannelDifference": 0.0000045388525780682645
+  },
+  "exports": {
+    "png": [
+      1600,
+      900
+    ],
+    "webmSeconds": 8.0011,
+    "webmBytes": 6572293
+  },
+  "stress": [
+    {
+      "theme": 0,
+      "loadMs": 101.30000000447035,
+      "files": 10000,
+      "instances": 9994,
+      "distinctFiles": 10000,
+      "monuments": 6,
+      "monumentTriangles": 42200,
+      "moving": true,
+      "drawCalls": {
+        "min": 21,
+        "max": 21,
+        "refreshCalls": 27
+      },
+      "submittedTriangles": 5100853,
+      "mainBuildingTriangles": 1449368,
+      "frames": 449,
+      "medianMs": 6.299999999995634,
+      "p95Ms": 6.30000000000291,
+      "p99Ms": 6.400000000001455,
+      "maxMs": 6.5,
+      "over16_7Ms": 0
+    },
+    {
+      "theme": 1,
+      "loadMs": 101.30000000447035,
+      "files": 10000,
+      "instances": 9994,
+      "distinctFiles": 10000,
+      "monuments": 6,
+      "monumentTriangles": 42200,
+      "moving": true,
+      "drawCalls": {
+        "min": 22,
+        "max": 22,
+        "refreshCalls": 28
+      },
+      "submittedTriangles": 5103053,
+      "mainBuildingTriangles": 1449368,
+      "frames": 449,
+      "medianMs": 6.299999999995634,
+      "p95Ms": 6.30000000000291,
+      "p99Ms": 6.400000000001455,
+      "maxMs": 6.400000000001455,
+      "over16_7Ms": 0
+    },
+    {
+      "theme": 2,
+      "loadMs": 101.30000000447035,
+      "files": 10000,
+      "instances": 9994,
+      "distinctFiles": 10000,
+      "monuments": 6,
+      "monumentTriangles": 42200,
+      "moving": true,
+      "drawCalls": {
+        "min": 21,
+        "max": 21,
+        "refreshCalls": 27
+      },
+      "submittedTriangles": 5100853,
+      "mainBuildingTriangles": 1449368,
+      "frames": 449,
+      "medianMs": 6.299999999995634,
+      "p95Ms": 6.30000000000291,
+      "p99Ms": 6.400000000001455,
+      "maxMs": 6.400000000001455,
+      "over16_7Ms": 0
+    }
+  ],
+  "token": {
+    "storage": "sessionStorage",
+    "requestHosts": [
+      "api.github.com"
+    ],
+    "blockedRedirect": true
+  },
+  "liveGithub": {
+    "repo": "octocat/Hello-World",
+    "files": "1",
+    "autoRedraw": [
+      "opera",
+      "empire"
+    ],
+    "singleLandmark": {
+      "horizontal": 0.7940051459360158,
+      "vertical": 0.6499259605839234,
+      "highestPixels": 279.8417782838606,
+      "islands": 1
+    }
+  },
+  "mobile": {
+    "horizontal": 0.8779725260634154,
+    "vertical": 0.406852485253333,
+    "highestPixels": 50.369052662909354,
+    "islands": 145
+  },
+  "navigation": {
+    "mapPins": true,
+    "focusFile": true,
+    "scopedSearch": true,
+    "phoneTap": true,
+    "touchFlight": true,
+    "zoomAboveWater": true
+  },
+  "audit": {
+    "literalHanCharacters": 0,
+    "textFiles": 45,
+    "snapshots": [
+      {
+        "repo": "shadcn-ui/ui",
+        "files": 6580,
+        "commit": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+        "tree": "bd7898d326e40639867694ba09d50790f14225ea",
+        "verifiedAgainstGithub": true
+      },
+      {
+        "repo": "stablyai/orca",
+        "files": 48934,
+        "commit": "717119b29839c46cc607c3ace8669b78add6997d",
+        "tree": "a0b8f950dcfcc256d26eb2a9ac13439b12532c33",
+        "verifiedAgainstGithub": true
+      },
+      {
+        "repo": "mrdoob/three.js",
+        "files": 6065,
+        "commit": "0fe7e6bb91025073059da5e532e569a2e0f377a0",
+        "tree": "b51fcbc647db87d367716f5c63c23b470fa5b14d",
+        "verifiedAgainstGithub": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "returningVisitor": {
+    "ordinaryRefreshLoadedNewBuild": true,
+    "previousEntrypoint": "./assets/index-BneRHXts.js",
+    "newEntrypoint": "./assets/index-Bh4HXbcN.js",
+    "staleCacheRemoved": true,
+    "updatedPresetWorksOffline": true
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.playwright/
+output/
+.env
+.env.*
+!.env.example
+*.local
+*.log

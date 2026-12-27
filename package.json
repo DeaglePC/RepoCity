@@ -1,0 +1,32 @@
+{
+  "name": "repocity",
+  "version": "1.0.0",
+  "description": "An interactive 3D architectural explorer for public GitHub repositories",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "vite build",
+    "portable": "node scripts/portable.mjs",
+    "preview": "vite preview",
+    "snapshots": "node scripts/snapshots.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:upgrade": "node scripts/upgrade.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "fix-webm-duration": "^1.0.6",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.179.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
+  },
+  "private": true
+}
